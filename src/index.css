@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cairo", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: #060D1A;
+  --color-foreground: #F1F5F9;
+  --color-card: #0C172B;
+  --color-card-foreground: #F1F5F9;
+  --color-popover: #0F1D36;
+  --color-popover-foreground: #F1F5F9;
+  --color-primary: #06B6D4;
+  --color-primary-foreground: #04131E;
+  --color-secondary: #13233F;
+  --color-secondary-foreground: #E2E8F0;
+  --color-muted: #111F38;
+  --color-muted-foreground: #94A3B8;
+  --color-accent: #162B4D;
+  --color-accent-foreground: #22D3EE;
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FEF2F2;
+  --color-border: rgba(148, 163, 184, 0.16);
+  --color-input: rgba(148, 163, 184, 0.22);
+  --color-ring: #22D3EE;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #060D1A;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 15% 0%, rgba(6, 182, 212, 0.08), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 85% 100%, rgba(16, 185, 129, 0.05), transparent 65%);
+    background-attachment: fixed;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Accessible focus ring across all interactive elements */
+  :focus-visible {
+    outline: 2px solid #22D3EE;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 8mm;
+    size: A4 landscape;
+  }
+
+  html, body {
+    background: #060D1A !important;
+    background-image: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.print-light-deck {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .pitch-deck-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  .pitch-slide {
+    width: 100% !important;
+    height: 190mm !important;
+    min-height: 190mm !important;
+    max-height: 190mm !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+    page-break-after: always !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .pitch-slide:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+}

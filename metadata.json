@@ -1,0 +1,6 @@
+{
+  "name": "CivicPulse Hub — رادار المبادرات والاحتياجات المحلية",
+  "description": "منصة عربية متكاملة لرصد الاحتياجات المحلية، تحليل البلاغات، ومطابقتها مع المبادرات والموارد المجتمعية — نموذج أولي لعرض هاكتون شراع 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
